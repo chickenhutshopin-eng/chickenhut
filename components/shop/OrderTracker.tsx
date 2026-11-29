@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertTriangle, Bike, Check, ChefHat, CreditCard, FileText, Loader2, MessageCircle, Package, Phone, Smartphone, Store, Wallet, X } from "lucide-react";
-import { NonVeg } from "@/components/brand";
+import { FoodMark } from "@/components/brand";
 import { useShop } from "@/components/shop/ShopProvider";
 import { inr, itemDetail, statusLabel } from "@/lib/pricing";
 import type { OrderStatus, PublicOrder } from "@/lib/types";
@@ -236,7 +236,7 @@ export default function OrderTracker({ id, token }: { id: string; token: string 
         <ul className="space-y-3">
           {order.items.map((it, i) => (
             <li key={i} className="flex items-center gap-3 text-sm">
-              <NonVeg />
+              <FoodMark veg={it?.kind === "dish" && !!it.veg} />
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold">
                   {it.qty} × {it.name}

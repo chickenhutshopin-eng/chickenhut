@@ -12,6 +12,7 @@ const promiseIcons = [ShieldCheck, Drumstick, Snowflake, Clock];
 const meatTabs = [
   { v: "chicken", label: "Chicken" },
   { v: "mutton", label: "Mutton" },
+  { v: "fish", label: "Fish" },
   { v: "marinated", label: "Heat & eat" },
 ] as const;
 
@@ -32,7 +33,11 @@ export default function Home() {
     const c = catalog.cuts.find((x) => x.section === t.v && x.image) ?? catalog.cuts.find((x) => x.section === t.v);
     return c ? [{ label: t.label, href: `/fresh-meat?s=${t.v}`, img: c.image }] : [];
   });
-  const quick = [...food.slice(0, Math.max(3, 6 - meat.length)), ...meat].slice(0, 6);
+  // Only tiles with a photo; 3 menu categories + 3 meat sections when there are enough.
+  const pics = <T extends { img: string }>(l: T[]) => l.filter((t) => t.img);
+  const f = pics(food);
+  const m = pics(meat);
+  const quick = [...f.slice(0, Math.max(3, 6 - m.length)), ...m].slice(0, 6);
 
   return (
     <>

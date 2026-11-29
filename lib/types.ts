@@ -1,8 +1,8 @@
 /* Shared data shapes — used by the browser, the server and the admin. */
 
-export type Meat = "chicken" | "mutton";
+export type Meat = "chicken" | "mutton" | "fish" | "veg";
 /** Fresh-meat counter sections. "marinated" = the flyer's "Heat & eat / Fry" range. */
-export type CutSection = "chicken" | "mutton" | "marinated";
+export type CutSection = "chicken" | "mutton" | "fish" | "marinated";
 
 /**
  * A customer choice on an item, e.g. "Skin: Skinless / With skin" or
@@ -40,6 +40,8 @@ export type Dish = {
   name: string;
   category: string;
   description: string;
+  /** Quarter-plate price (QTR on the menu), or null. */
+  priceQtr: number | null;
   /** Half-plate price, or null when the dish only comes one way. */
   priceHalf: number | null;
   /** Full-plate (or only) price. */
@@ -157,12 +159,14 @@ export type Catalog = { dishes: Dish[]; cuts: Cut[]; settings: Settings };
 
 /* ───────── Cart & orders ───────── */
 
+export type Portion = "qtr" | "half" | "full";
+
 export type CartLine =
-  | { kind: "dish"; id: string; portion: "half" | "full"; picks?: Picks; qty: number }
+  | { kind: "dish"; id: string; portion: Portion; picks?: Picks; qty: number }
   | { kind: "cut"; id: string; weight: number; picks?: Picks; qty: number };
 
 export type OrderItem =
-  | { kind: "dish"; id: string; name: string; portion: "half" | "full"; options: PickedOption[]; qty: number; unitPrice: number; total: number }
+  | { kind: "dish"; id: string; name: string; portion: Portion; options: PickedOption[]; qty: number; unitPrice: number; total: number; veg?: boolean }
   | { kind: "cut"; id: string; name: string; weight: number; options: PickedOption[]; qty: number; unitPrice: number; total: number };
 
 export type OrderStatus = "awaiting_payment" | "placed" | "accepted" | "preparing" | "ready" | "out_for_delivery" | "delivered" | "cancelled";

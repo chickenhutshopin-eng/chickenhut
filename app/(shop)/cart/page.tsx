@@ -4,7 +4,7 @@ import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, BadgePercent, Bike, Check, Flame, Loader2, Plus, ShoppingBag, Snowflake, Store, Wallet, Smartphone } from "lucide-react";
-import { NonVeg } from "@/components/brand";
+import { FoodMark } from "@/components/brand";
 import { Qty } from "@/components/shop/Sheets";
 import { useShop } from "@/components/shop/ShopProvider";
 import { inr, itemDetail, priceCart } from "@/lib/pricing";
@@ -103,7 +103,7 @@ export default function CartPage() {
           const name = it?.name ?? (l.kind === "dish" ? shop.catalog.dishes.find((d) => d.id === l.id)?.name : shop.catalog.cuts.find((x) => x.id === l.id)?.name) ?? "Item";
           return (
             <li key={i} className={`flex items-center gap-3 ${it ? "" : "opacity-50"}`}>
-              <NonVeg />
+              <FoodMark veg={it?.kind === "dish" && !!it.veg} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-semibold">{name}</span>
                 <span className="text-xs text-muted">{it ? itemDetail(it) : "No longer available"}</span>

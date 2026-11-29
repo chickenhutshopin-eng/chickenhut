@@ -43,7 +43,8 @@ export default function MenuAdmin() {
                         {d.bestseller && <Star size={12} className="shrink-0 fill-haldi text-haldi" aria-label="Bestseller" />}
                       </span>
                       <span className="block text-xs text-muted">
-                        {d.priceHalf ? `${inr(d.priceHalf)} half · ${inr(d.price)} full` : inr(d.price)}
+                        {[d.priceQtr && `${inr(d.priceQtr)} qtr`, d.priceHalf && `${inr(d.priceHalf)} half`, `${inr(d.price)}${d.priceQtr || d.priceHalf ? " full" : ""}`].filter(Boolean).join(" · ")}
+                        {d.meat === "veg" && " · veg"}
                         {d.options.length > 0 && ` · ${d.options.map((g) => (g.enabled ? g.name : `${g.name} (hidden)`)).join(", ")}`}
                       </span>
                     </span>

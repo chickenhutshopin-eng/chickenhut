@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUp, ChevronRight, Minus, Plus } from "lucide-react";
-import { Chillies, NonVeg } from "@/components/brand";
+import { Chillies, FoodMark, NonVeg } from "@/components/brand";
 import { Photo } from "@/components/shop/Photo";
 import { useShop } from "@/components/shop/ShopProvider";
-import { inr, kgLabel } from "@/lib/pricing";
+import { fromPrice, inr, kgLabel } from "@/lib/pricing";
+import { needsPicker } from "@/lib/options";
 import type { Cut, Dish } from "@/lib/types";
 
 /** ADD → − n + (delivery-app style). */
@@ -60,14 +61,17 @@ export function DishRow({ d }: { d: Dish }) {
     <li className={`flex gap-3 border-b border-dashed border-ink/10 py-5 last:border-0 sm:gap-5 ${d.available ? "" : "opacity-60"}`}>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
-          <NonVeg />
+          <FoodMark veg={d.meat === "veg"} />
           {d.bestseller && <span className="rounded bg-haldi/40 px-1.5 py-[1px] text-[0.625rem] font-bold text-[#6b4f10]">★ Bestseller</span>}
         </div>
         <p className="mt-1.5 text-[0.9375rem] font-bold leading-tight sm:text-base">{d.name}</p>
         <p className="mt-1 text-[0.9375rem] font-semibold">
-          {d.priceHalf ? (
+          {d.priceQtr || d.priceHalf ? (
             <>
-              {inr(d.priceHalf)} <span className="text-xs font-medium text-muted">half · {inr(d.price)} full</span>
+              {inr(fromPrice(d))}{" "}
+              <span className="text-xs font-medium text-muted">
+                {[d.priceQtr && "qtr", d.priceHalf && `half ${d.priceQtr ? inr(d.priceHalf) : ""}`.trim(), `full ${inr(d.price)}`].filter(Boolean).join(" · ")}
+              </span>
             </>
           ) : (
             inr(d.price)
@@ -78,7 +82,7 @@ export function DishRow({ d }: { d: Dish }) {
         </div>
         <p className="mt-1.5 line-clamp-2 text-xs leading-snug text-muted sm:text-sm">{d.description}</p>
       </div>
-      <Thumb item={d} label={d.priceHalf && d.available ? "customisable" : undefined} />
+      <Thumb item={d} label={needsPicker(d) && d.available ? "customisable" : undefined} />
     </li>
   );
 }
@@ -127,10 +131,10 @@ export function DishCard({ d }: { d: Dish }) {
       </div>
       <div className="px-3 pt-2.5">
         <div className="flex items-center gap-1.5">
-          <NonVeg />
+          <FoodMark veg={d.meat === "veg"} />
           <p className="line-clamp-1 text-sm font-bold">{d.name}</p>
         </div>
-        <p className="mt-0.5 text-xs text-muted">{d.priceHalf ? `from ${inr(d.priceHalf)}` : inr(d.price)}</p>
+        <p className="mt-0.5 text-xs text-muted">{d.priceQtr || d.priceHalf ? `from ${inr(fromPrice(d))}` : inr(d.price)}</p>
       </div>
       <div className="-mb-9 mt-3 flex justify-center">
         <AddButton item={d} small />

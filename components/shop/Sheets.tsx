@@ -5,8 +5,8 @@ import { motion } from "framer-motion";
 import { Check, Minus, Plus, Snowflake, X } from "lucide-react";
 import { Photo } from "@/components/shop/Photo";
 import { defaultPicks, resolvePicks, visibleGroups } from "@/lib/options";
-import { inr, kgLabel } from "@/lib/pricing";
-import type { Cut, Dish, OptionGroup, Picks } from "@/lib/types";
+import { dishPrice, inr, kgLabel } from "@/lib/pricing";
+import type { Cut, Dish, OptionGroup, Picks, Portion } from "@/lib/types";
 
 /** Bottom sheet on phones, centred dialog on larger screens. */
 export function Sheet({ title, sub, image, onClose, children, footer }: { title: string; sub?: string; image?: string; onClose: () => void; children: ReactNode; footer: ReactNode }) {
@@ -125,11 +125,18 @@ function Options({ groups, picks, setPicks, perKg }: { groups: OptionGroup[]; pi
 /** A required "pick any" group with nothing picked blocks the button. */
 const missing = (groups: OptionGroup[], picks: Picks) => visibleGroups(groups).find((g) => g.required && !(picks[g.id] ?? []).length);
 
-export function DishSheet({ dish, onClose, onAdd }: { dish: Dish; onClose: () => void; onAdd: (portion: "half" | "full", qty: number, picks: Picks) => void }) {
-  const [portion, setPortion] = useState<"half" | "full">("full");
+const PORTIONS: { p: Portion; l: string; hint: string }[] = [
+  { p: "qtr", l: "Quarter", hint: "A small bowl, good for 1" },
+  { p: "half", l: "Half plate", hint: "Good for 1–2" },
+  { p: "full", l: "Full plate", hint: "Good for 2–3" },
+];
+
+export function DishSheet({ dish, onClose, onAdd }: { dish: Dish; onClose: () => void; onAdd: (portion: Portion, qty: number, picks: Picks) => void }) {
+  const [portion, setPortion] = useState<Portion>("full");
   const [qty, setQty] = useState(1);
   const [picks, setPicks] = useState<Picks>(() => defaultPicks(dish.options));
-  const unit = (portion === "half" && dish.priceHalf ? dish.priceHalf : dish.price) + resolvePicks(dish.options, picks).extra;
+  const unit = dishPrice(dish, portion) + resolvePicks(dish.options, picks).extra;
+  const portions = PORTIONS.filter((x) => (x.p === "qtr" ? dish.priceQtr : x.p === "half" ? dish.priceHalf : true));
   const need = missing(dish.options, picks);
   return (
     <Sheet
@@ -147,22 +154,18 @@ export function DishSheet({ dish, onClose, onAdd }: { dish: Dish; onClose: () =>
       }
     >
       <div className="space-y-5">
-        {dish.priceHalf && (
+        {portions.length > 1 && (
           <div>
             <p className="text-sm font-bold">Portion</p>
             <div className="mt-2 grid gap-2">
-              <button onClick={() => setPortion("half")} className={`flex justify-between text-left ${option(portion === "half")}`}>
-                <span>
-                  Half plate <span className="block text-[0.6875rem] font-medium text-muted">Good for 1</span>
-                </span>
-                {inr(dish.priceHalf)}
-              </button>
-              <button onClick={() => setPortion("full")} className={`flex justify-between text-left ${option(portion === "full")}`}>
-                <span>
-                  Full plate <span className="block text-[0.6875rem] font-medium text-muted">Good for 2</span>
-                </span>
-                {inr(dish.price)}
-              </button>
+              {portions.map((x) => (
+                <button key={x.p} onClick={() => setPortion(x.p)} className={`flex justify-between text-left ${option(portion === x.p)}`}>
+                  <span>
+                    {x.l} <span className="block text-[0.6875rem] font-medium text-muted">{x.hint}</span>
+                  </span>
+                  {inr(dishPrice(dish, x.p))}
+                </button>
+              ))}
             </div>
           </div>
         )}

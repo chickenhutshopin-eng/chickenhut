@@ -5,9 +5,14 @@
  */
 
 import { resolvePicks } from "@/lib/options";
-import type { CartLine, Catalog, OrderItem } from "@/lib/types";
+import type { CartLine, Catalog, Dish, OrderItem, Portion } from "@/lib/types";
 
 export const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
+export const portionLabel: Record<Portion, string> = { qtr: "Quarter", half: "Half plate", full: "Full plate" };
+/** Price of a dish for a portion (falls back to full). */
+export const dishPrice = (d: Dish, p: Portion) => (p === "qtr" && d.priceQtr ? d.priceQtr : p === "half" && d.priceHalf ? d.priceHalf : d.price);
+/** Cheapest way to buy a dish ("from ₹…"). */
+export const fromPrice = (d: Dish) => d.priceQtr ?? d.priceHalf ?? d.price;
 export const kgLabel = (w: number) => (w < 1 ? `${Math.round(w * 1000)} g` : `${w} kg`);
 
 export type Bill = {
@@ -39,10 +44,10 @@ export function priceCart(lines: CartLine[], cat: Catalog, opts: { mode: "delive
         dropped++;
         continue;
       }
-      const portion = l.portion === "half" && d.priceHalf ? "half" : "full";
+      const portion = l.portion === "qtr" && d.priceQtr ? "qtr" : l.portion === "half" && d.priceHalf ? "half" : "full";
       const o = resolvePicks(d.options, l.picks);
-      const unit = (portion === "half" ? d.priceHalf! : d.price) + o.extra;
-      items.push({ kind: "dish", id: d.id, name: d.name, portion, options: o.options, qty, unitPrice: unit, total: unit * qty });
+      const unit = dishPrice(d, portion) + o.extra;
+      items.push({ kind: "dish", id: d.id, name: d.name, portion, options: o.options, qty, unitPrice: unit, total: unit * qty, ...(d.meat === "veg" ? { veg: true } : {}) });
     } else {
       const c = cat.cuts.find((x) => x.id === l.id && x.available);
       if (!c || !c.weights.includes(l.weight)) {
@@ -93,7 +98,7 @@ export function priceCart(lines: CartLine[], cat: Catalog, opts: { mode: "delive
 
 /** Human description of a line, e.g. "Full plate · Raita" or "1 kg · Medium · Skinless". */
 export function itemDetail(i: OrderItem) {
-  const base = i.kind === "dish" ? (i.portion === "half" ? "Half plate" : "Full plate") : kgLabel(i.weight);
+  const base = i.kind === "dish" ? portionLabel[i.portion] ?? "Full plate" : kgLabel(i.weight);
   return [base, ...(i.options ?? []).map((o) => o.choice)].join(" · ");
 }
 

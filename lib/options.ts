@@ -53,7 +53,7 @@ export const picksKey = (p: Picks | undefined) =>
     .join("|");
 
 /** Does picking need the bottom sheet? */
-export const needsPicker = (item: Dish | Cut) => ("price" in item ? !!item.priceHalf : item.weights.length > 1) || visibleGroups(item.options).length > 0;
+export const needsPicker = (item: Dish | Cut) => ("price" in item ? !!(item.priceHalf || item.priceQtr) : item.weights.length > 1) || visibleGroups(item.options).length > 0;
 
 /* ───────── Building blocks for the seed and the admin ───────── */
 
@@ -99,4 +99,4 @@ export function upgradeCut(c: Cut & { sizes?: string[]; skinOption?: boolean }):
   if (skinOption) options.push(group("Skin", [choice("Skinless"), choice("With skin")], { id: "skin" }));
   return { ...rest, options };
 }
-export const upgradeDish = (d: Dish): Dish => (Array.isArray(d.options) ? d : { ...d, options: [] });
+export const upgradeDish = (d: Dish): Dish => ({ ...d, options: Array.isArray(d.options) ? d.options : [], priceQtr: d.priceQtr ?? null });

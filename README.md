@@ -54,6 +54,16 @@ npm run dev          # http://localhost:3200
 - Logins are rate-limited.
 - Customer order links carry a secret token.
 
+## The menu data
+
+The full menu and raw counter are in `data/menu.json` (from the shop's printed menu and flyer). Raw-meat rates there are estimates: update them in **Admin → Meat & rates**.
+
+- A new, empty database gets this menu automatically on first run.
+- To reload it into an existing database: `node scripts/load-menu.mjs` (shows what would change), then `node scripts/load-menu.mjs --yes`.
+- The loader replaces dishes and raw items, updates phone, address, hours, categories and time slots, and keeps orders, coupons, website content and receipt settings. A backup goes to `.data/backups/` first.
+
+Once the shop is running, edit the menu in Admin instead of this file.
+
 ## Deploy on Vercel
 
 1. Push this folder to its own GitHub repo, then import it in Vercel (framework: Next.js).

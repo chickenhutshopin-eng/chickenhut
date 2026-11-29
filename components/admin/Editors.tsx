@@ -143,6 +143,7 @@ export function DishEditor({ dish, categories, onClose, onSaved }: { dish: Dish 
     description: dish?.description ?? "",
     price: dish ? String(dish.price) : "",
     priceHalf: dish?.priceHalf ? String(dish.priceHalf) : "",
+    priceQtr: dish?.priceQtr ? String(dish.priceQtr) : "",
     spice: dish?.spice ?? 1,
     meat: dish?.meat ?? "chicken",
     image: dish?.image ?? "",
@@ -162,7 +163,7 @@ export function DishEditor({ dish, categories, onClose, onSaved }: { dish: Dish 
     setBusy(true);
     setErr("");
     const j = await api("/api/admin/dishes", "POST", {
-      dish: { ...d, id: dish?.id, price: Number(d.price), priceHalf: numOr(d.priceHalf), sort: d.sort ? Number(d.sort) : undefined },
+      dish: { ...d, id: dish?.id, price: Number(d.price), priceHalf: numOr(d.priceHalf), priceQtr: numOr(d.priceQtr), sort: d.sort ? Number(d.sort) : undefined },
     });
     setBusy(false);
     if (!j.ok) return setErr(j.error ?? "Couldn't save.");
@@ -194,8 +195,10 @@ export function DishEditor({ dish, categories, onClose, onSaved }: { dish: Dish 
           </Field>
           <Field label="Meat">
             <select value={d.meat} onChange={(e) => set("meat", e.target.value as Dish["meat"])} className={input}>
-              <option value="chicken">Chicken</option>
-              <option value="mutton">Mutton</option>
+              <option value="chicken">Chicken (non-veg)</option>
+              <option value="mutton">Mutton (non-veg)</option>
+              <option value="fish">Fish / prawns (non-veg)</option>
+              <option value="veg">Veg</option>
             </select>
           </Field>
           <Field label="Full plate price (₹)">
@@ -203,6 +206,9 @@ export function DishEditor({ dish, categories, onClose, onSaved }: { dish: Dish 
           </Field>
           <Field label="Half plate price (₹)" hint="Leave empty if there's no half plate.">
             <input inputMode="numeric" value={d.priceHalf} onChange={(e) => set("priceHalf", e.target.value.replace(/\D/g, ""))} className={input} />
+          </Field>
+          <Field label="Quarter price (₹)" hint="QTR on the menu. Leave empty if none.">
+            <input inputMode="numeric" value={d.priceQtr} onChange={(e) => set("priceQtr", e.target.value.replace(/\D/g, ""))} className={input} />
           </Field>
         </div>
         <Field label="Description">
@@ -314,6 +320,7 @@ export function CutEditor({ cut, onClose, onSaved }: { cut: Cut | null; onClose:
             <select value={c.section} onChange={(e) => set("section", e.target.value as CutSection)} className={input}>
               <option value="chicken">Chicken</option>
               <option value="mutton">Mutton</option>
+              <option value="fish">Fish</option>
               <option value="marinated">Heat &amp; eat (marinated)</option>
             </select>
           </Field>

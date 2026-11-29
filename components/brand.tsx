@@ -56,6 +56,18 @@ export function Chillies({ n, className = "" }: { n: number; className?: string 
 }
 
 /** Indian non-veg mark (brown triangle in a square). */
+/** Green dot in a green square: vegetarian. */
+export function Veg({ className = "" }: { className?: string }) {
+  return (
+    <span className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[3px] border-[1.5px] border-[#1F7A45] ${className}`} aria-label="Veg" title="Veg">
+      <span className="h-1.5 w-1.5 rounded-full bg-[#1F7A45]" />
+    </span>
+  );
+}
+
+/** The right veg / non-veg mark. */
+export const FoodMark = ({ veg, className = "" }: { veg?: boolean; className?: string }) => (veg ? <Veg className={className} /> : <NonVeg className={className} />);
+
 export function NonVeg({ className = "" }: { className?: string }) {
   return (
     <span className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[3px] border-[1.5px] border-[#A0331E] ${className}`} aria-label="Non-veg" title="Non-veg">

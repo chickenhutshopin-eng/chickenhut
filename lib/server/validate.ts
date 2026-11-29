@@ -60,8 +60,11 @@ export function readDish(v: unknown, existing?: Dish): { dish?: Dish; error?: st
   if (name.length < 2) return { error: "Give the dish a name." };
   const price = int(x.price, 0, 100000, -1);
   if (price <= 0) return { error: "Enter a price." };
-  const half = x.priceHalf === null || x.priceHalf === "" || x.priceHalf === undefined ? null : int(x.priceHalf, 0, 100000, 0) || null;
+  const opt = (v: unknown) => (v === null || v === "" || v === undefined ? null : int(v, 0, 100000, 0) || null);
+  const half = opt(x.priceHalf);
+  const qtr = opt(x.priceQtr);
   if (half !== null && half >= price) return { error: "The half-plate price should be less than the full price." };
+  if (qtr !== null && qtr >= (half ?? price)) return { error: "The quarter price should be less than the half (or full) price." };
   const category = str(x.category, 40);
   if (!category) return { error: "Choose a category." };
   return {
@@ -70,10 +73,11 @@ export function readDish(v: unknown, existing?: Dish): { dish?: Dish; error?: st
       name,
       category,
       description: str(x.description, 300),
+      priceQtr: qtr,
       priceHalf: half,
       price,
       spice: int(x.spice, 0, 3, 1) as Dish["spice"],
-      meat: x.meat === "mutton" ? "mutton" : "chicken",
+      meat: x.meat === "mutton" || x.meat === "fish" || x.meat === "veg" ? x.meat : "chicken",
       image: image(x.image, existing?.image ?? ""),
       options: readOptions(x.options),
       bestseller: bool(x.bestseller),
@@ -83,7 +87,7 @@ export function readDish(v: unknown, existing?: Dish): { dish?: Dish; error?: st
   };
 }
 
-const SECTIONS: CutSection[] = ["chicken", "mutton", "marinated"];
+const SECTIONS: CutSection[] = ["chicken", "mutton", "fish", "marinated"];
 
 export function readCut(v: unknown, existing?: Cut): { cut?: Cut; error?: string } {
   const x = (v ?? {}) as Record<string, unknown>;

@@ -39,7 +39,7 @@ export function readCart(v: unknown): CartLine[] {
     const qty = typeof x.qty === "number" && Number.isFinite(x.qty) ? Math.max(1, Math.min(20, Math.floor(x.qty))) : 1;
     if (!id) continue;
     const picks = readPicks(x.picks);
-    if (x.kind === "dish") out.push({ kind: "dish", id, portion: x.portion === "half" ? "half" : "full", picks, qty });
+    if (x.kind === "dish") out.push({ kind: "dish", id, portion: x.portion === "qtr" ? "qtr" : x.portion === "half" ? "half" : "full", picks, qty });
     else if (x.kind === "cut" && typeof x.weight === "number" && Number.isFinite(x.weight))
       out.push({ kind: "cut", id, weight: x.weight, picks, qty });
   }

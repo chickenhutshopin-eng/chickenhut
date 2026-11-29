@@ -11,6 +11,7 @@ import type { Cut, CutSection } from "@/lib/types";
 const SECTIONS: { v: CutSection; l: string }[] = [
   { v: "chicken", l: "Chicken" },
   { v: "mutton", l: "Mutton" },
+  { v: "fish", l: "Fish" },
   { v: "marinated", l: "Heat & eat (marinated)" },
 ];
 

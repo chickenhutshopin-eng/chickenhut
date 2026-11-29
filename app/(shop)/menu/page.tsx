@@ -7,7 +7,8 @@ import { DishRow } from "@/components/shop/Items";
 import { useShop } from "@/components/shop/ShopProvider";
 import { inr } from "@/lib/pricing";
 
-const FILTERS = ["Bestseller", "Spicy", "Chicken", "Mutton"] as const;
+const FILTERS = ["Veg", "Bestseller", "Spicy", "Chicken", "Mutton"] as const;
+const KINDS = ["Veg", "Chicken", "Mutton"];
 
 export default function MenuPage() {
   const { catalog } = useShop();
@@ -24,7 +25,8 @@ export default function MenuPage() {
         (!filters.includes("Bestseller") || d.bestseller) &&
         (!filters.includes("Spicy") || d.spice >= 2) &&
         (!filters.includes("Chicken") || d.meat === "chicken") &&
-        (!filters.includes("Mutton") || d.meat === "mutton"),
+        (!filters.includes("Mutton") || d.meat === "mutton") &&
+        (!filters.includes("Veg") || d.meat === "veg"),
     );
   }, [catalog.dishes, q, filters]);
 
@@ -97,7 +99,7 @@ export default function MenuPage() {
             return (
               <button
                 key={f}
-                onClick={() => setFilters((v) => (on ? v.filter((x) => x !== f) : [...v.filter((x) => !(["Chicken", "Mutton"].includes(f) && ["Chicken", "Mutton"].includes(x))), f]))}
+                onClick={() => setFilters((v) => (on ? v.filter((x) => x !== f) : [...v.filter((x) => !(KINDS.includes(f) && KINDS.includes(x))), f]))}
                 className={`flex shrink-0 items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-semibold ${on ? "border-maroon bg-maroon/[0.06] text-maroon" : "border-ink/15 bg-white"}`}
               >
                 {f === "Spicy" && <Flame size={12} className="text-mirch" />}
