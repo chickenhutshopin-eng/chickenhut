@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  /*
+   * Phones narrower than an iPhone 16 (393 px) — e.g. Moto Edge 50 Pro at
+   * 350 px — scale everything down in proportion so the layout looks the
+   * same on every phone. 393 px and wider: normal size. Never below 87.5 %.
+   */
+  @media (max-width: 392px) {
+    html { font-size: clamp(87.5%, 4.0712vw, 100%); }
+  }
+  /*
+   * Big screens grow everything a little, like browser zoom: normal up to
+   * ~1375 px wide, 110 % on a 1512 px MacBook, up to 125 % on wide monitors.
+   * Keeps the layout filled instead of a small column with empty sides.
+   */
+  @media (min-width: 1280px) {
+    html { font-size: clamp(100%, 1.164vw, 125%); }
+  }
+  body { background: #F7F4EF; }
+  ::selection { background: #F2C12E; color: #2B1215; }
+  input, textarea, select { font-size: 16px; } /* stops iOS zooming into fields */
+}
+
+@layer utilities {
+  .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  /* Bottom padding + the phone's home-bar area (set --pb for the normal padding). */
+  .pb-safe { padding-bottom: calc(var(--pb, 0px) + env(safe-area-inset-bottom, 0px)); }
+  .wordmark { font-family: var(--font-display), serif; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; line-height: 0.86; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}

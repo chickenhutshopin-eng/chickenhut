@@ -1,0 +1,13 @@
+/node_modules
+/.next
+/out
+.DS_Store
+*.pem
+npm-debug.log*
+.env*.local
+.env
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+# local dev database (used when MONGODB_URI isn't set)
+/.data
