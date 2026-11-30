@@ -7,13 +7,18 @@ const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "sw
 const serif = Young_Serif({ subsets: ["latin"], weight: "400", variable: "--font-serif", display: "swap" });
 const script = Caveat({ subsets: ["latin"], variable: "--font-script", display: "swap" });
 
-const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3200";
+// Share previews (WhatsApp etc.) need the real public address. If the env var is
+// missing or still says localhost on Vercel, fall back to Vercel's production domain.
+const envSite = process.env.NEXT_PUBLIC_SITE_URL;
+const vercelSite = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "";
+const site = envSite && !(process.env.VERCEL && envSite.includes("localhost")) ? envSite : vercelSite || "http://localhost:3200";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: { default: "Chicken Hut · Fresh chicken & mutton, tandoor & biryani", template: "%s · Chicken Hut" },
   description: "Fresh chicken and mutton cut to order, ready-to-cook marinated kebabs, and hot tandoori, curries and biryani. Order for home delivery or take away.",
-  openGraph: { type: "website", siteName: "Chicken Hut", title: "Chicken Hut · The Best Bite In Every Piece", description: "Raw · Marinated · Delicious. Order fresh meat and hot food online." },
+  openGraph: { type: "website", locale: "en_IN", siteName: "Chicken Hut", title: "Chicken Hut · The Best Bite In Every Piece", description: "Raw · Marinated · Delicious. Order fresh meat and hot food online." },
+  twitter: { card: "summary_large_image", title: "Chicken Hut · The Best Bite In Every Piece", description: "Raw · Marinated · Delicious. Order fresh meat and hot food online." },
 };
 
 export const viewport: Viewport = { themeColor: "#8A1C2B", width: "device-width", initialScale: 1, viewportFit: "cover" };
