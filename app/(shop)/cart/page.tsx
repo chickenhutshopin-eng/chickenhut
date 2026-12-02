@@ -118,7 +118,7 @@ export default function CartPage() {
   );
 
   return (
-    <form onSubmit={place} className="mx-auto grid max-w-7xl xl:px-10 gap-6 px-4 pb-32 pt-8 sm:px-6 md:pb-12 lg:grid-cols-[1.3fr_1fr]">
+    <form onSubmit={place} className="mx-auto grid max-w-7xl xl:px-10 2xl:max-w-[86rem] gap-6 px-4 pb-32 pt-8 sm:px-6 md:pb-12 lg:grid-cols-[1.3fr_1fr]">
       <div className="space-y-4">
         <h1 className="font-display text-4xl font-black uppercase leading-none sm:text-5xl">Your cart</h1>
 

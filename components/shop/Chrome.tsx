@@ -116,7 +116,7 @@ export function Header() {
         <div aria-hidden className={`absolute inset-0 bg-maroon shadow-[0_10px_30px_-18px_rgba(0,0,0,0.7)] transition-opacity duration-300 ${overlay ? "opacity-0" : "opacity-100"}`} />
         <div aria-hidden className={`absolute inset-0 bg-gradient-to-b from-black/50 to-transparent transition-opacity duration-300 ${overlay ? "opacity-100" : "opacity-0"}`} />
 
-        <div className="relative mx-auto flex h-[3.9rem] max-w-7xl xl:px-10 items-center justify-between gap-3 px-4 sm:h-[4.6rem] sm:px-6">
+        <div className="relative mx-auto flex h-[3.9rem] max-w-7xl xl:px-10 2xl:max-w-[86rem] items-center justify-between gap-3 px-4 sm:h-[4.6rem] sm:px-6">
           <Link href="/" aria-label="Chicken Hut home" className="group flex flex-col rounded-md outline-none focus-visible:ring-2 focus-visible:ring-haldi">
             <span className="transition-transform duration-300 group-hover:-rotate-2">
               <Wordmark size="sm" />
@@ -223,7 +223,7 @@ export function Footer() {
   const s = catalog.settings;
   return (
     <footer className="mt-16 bg-maroon pb-28 text-cream/80 md:pb-10">
-      <div className="mx-auto grid max-w-7xl xl:px-10 gap-8 px-4 pt-10 sm:px-6 md:grid-cols-[1.3fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-7xl xl:px-10 2xl:max-w-[86rem] gap-8 px-4 pt-10 sm:px-6 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <span className="text-cream">
             <Wordmark size="md" />
@@ -252,7 +252,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="mx-auto mt-8 flex max-w-7xl xl:px-10 items-center justify-between gap-3 border-t border-cream/10 px-4 pt-5 text-[0.6875rem] sm:px-6">
+      <div className="mx-auto mt-8 flex max-w-7xl xl:px-10 2xl:max-w-[86rem] items-center justify-between gap-3 border-t border-cream/10 px-4 pt-5 text-[0.6875rem] sm:px-6">
         <span>© {new Date().getFullYear()} Chicken Hut. All rights reserved.</span>
         <LogoMark className="h-6 w-6 text-cream/40" />
       </div>
