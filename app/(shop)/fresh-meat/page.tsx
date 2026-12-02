@@ -46,8 +46,7 @@ export default function FreshMeatPage() {
             <Snowflake size={14} /> Delivered chilled
           </span>
           <span className="flex items-center gap-1.5">
-            <Clock size={14} />
-            {s.ratesUpdatedAt ? `Rates updated ${new Date(s.ratesUpdatedAt).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}` : "Today's rates"}
+            <Clock size={14} /> Cut when you order
           </span>
         </div>
       </div>

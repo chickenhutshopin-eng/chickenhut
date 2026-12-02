@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUp, ChevronRight, Minus, Plus } from "lucide-react";
+import { ChevronRight, Minus, Plus } from "lucide-react";
 import { Chillies, FoodMark, NonVeg } from "@/components/brand";
 import { Photo } from "@/components/shop/Photo";
 import { useShop } from "@/components/shop/ShopProvider";
@@ -88,24 +88,12 @@ export function DishRow({ d }: { d: Dish }) {
 }
 
 export function CutRow({ c }: { c: Cut }) {
-  const down = c.rate < c.prevRate;
-  const up = c.rate > c.prevRate;
   const smallest = c.weights[0];
   return (
     <li className={`flex gap-3 border-b border-dashed border-ink/10 py-5 last:border-0 sm:gap-5 ${c.available ? "" : "opacity-60"}`}>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
           <NonVeg />
-          {down && (
-            <span className="flex items-center gap-0.5 rounded bg-fresh/10 px-1.5 py-[1px] text-[0.625rem] font-bold text-fresh">
-              <ArrowDown size={9} /> {inr(c.prevRate - c.rate)} cheaper today
-            </span>
-          )}
-          {up && (
-            <span className="flex items-center gap-0.5 rounded bg-mirch/10 px-1.5 py-[1px] text-[0.625rem] font-bold text-mirch">
-              <ArrowUp size={9} /> {inr(c.rate - c.prevRate)} up today
-            </span>
-          )}
         </div>
         <p className="mt-1.5 text-[0.9375rem] font-bold leading-tight sm:text-base">{c.name}</p>
         <p className="mt-1 text-[0.9375rem] font-semibold">
@@ -147,15 +135,11 @@ export function DishCard({ d }: { d: Dish }) {
 export function RateBoard({ compact = false }: { compact?: boolean }) {
   const { catalog } = useShop();
   const cuts = catalog.cuts.filter((c) => c.available && c.section !== "marinated").slice(0, compact ? 4 : 8);
-  const updated = catalog.settings.ratesUpdatedAt;
   return (
     <Link href="/fresh-meat" className="group block overflow-hidden rounded-3xl bg-maroon text-cream shadow-[0_24px_50px_-32px_rgba(90,16,28,0.9)]">
       <div className="flex items-end justify-between px-5 pt-4">
         <p className="font-display text-2xl font-black leading-none">AAJ KA RATE</p>
-        <span className="flex items-center gap-1.5 text-[0.6875rem] font-semibold opacity-75">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-haldi" />
-          {updated ? `updated ${new Date(updated).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}` : "per kg"}
-        </span>
+        <span className="text-[0.6875rem] font-semibold opacity-75">per kg</span>
       </div>
       <div className={`grid gap-2 p-4 ${compact ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-4"}`}>
         {cuts.map((c) => (
@@ -164,8 +148,6 @@ export function RateBoard({ compact = false }: { compact?: boolean }) {
             <p className="font-display text-2xl font-black leading-tight text-haldi">
               {inr(c.rate)}
               <span className="font-sans text-[0.6875rem] font-medium text-cream/70">/kg</span>
-              {c.rate < c.prevRate && <ArrowDown size={13} className="ml-1 inline text-[#7BE0A0]" />}
-              {c.rate > c.prevRate && <ArrowUp size={13} className="ml-1 inline text-[#FF9C8F]" />}
             </p>
           </div>
         ))}
