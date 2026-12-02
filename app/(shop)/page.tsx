@@ -64,7 +64,7 @@ export default function Home() {
             </text>
           </motion.svg>
         )}
-        <div className="relative mx-auto flex max-w-7xl xl:px-10 2xl:max-w-[86rem] flex-col justify-end px-4 pb-6 pt-[4.6rem] sm:px-6 sm:pb-10 sm:pt-28 md:pb-12 md:pt-[7.25rem]">
+        <div className="relative mx-auto flex max-w-7xl xl:px-10 flex-col justify-end px-4 pb-6 pt-[4.6rem] sm:px-6 sm:pb-10 sm:pt-28 md:pb-12 md:pt-[7.25rem]">
           {site.heroKicker && <Brush className="w-fit max-w-[calc(100%-4.5rem)] font-serif text-[0.6875rem] font-bold tracking-[0.04em] text-maroon min-[380px]:text-xs sm:max-w-none sm:text-base">{site.heroKicker}</Brush>}
           <h1 className="mt-3 max-w-xl font-display text-[clamp(1.7rem,8.4vw,2.4rem)] font-black uppercase leading-[0.92] sm:mt-4 sm:text-6xl md:max-w-none md:text-[clamp(2.6rem,min(4.4vw,8.5svh),5.5rem)]">
             {site.heroTitle}
@@ -94,7 +94,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl xl:px-10 2xl:max-w-[86rem] px-4 sm:px-6">
+      <div className="mx-auto max-w-7xl xl:px-10 px-4 sm:px-6">
         {/* Quick categories */}
         {on.categories && quick.length > 0 && (
           <section className="mt-4 sm:mt-7">
